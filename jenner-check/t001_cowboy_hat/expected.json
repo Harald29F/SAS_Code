@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-14T19:45:36.826402Z",
+  "_captured_run_id": "r_0094c555bc66461ea5ff22dd217228b6",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: STATGRAPH 'SurfaceTmplt' has been saved to: SASUSER.TEMPLAT",
+    "NOTE: The data set WORK.HAT has 441 observations and 3 variables.",
+    "NOTE: PROCEDURE SGRENDER used"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,60 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Graph Template Language that defines the graph layout    */
+5          /* This needs to be run just once within your SAS session   */
+6          /* From Rick's post at:                                     */
+7          /* https://blogs.sas.com/content/iml/create-surface-plot-sas */
+8          proc template;                        /* surface plot with continuous color ramp */
+9          define statgraph SurfaceTmplt;
+10         dynamic _X _Y _Z _Title;              /* dynamic variables */
+11          begingraph;
+12          entrytitle _Title;                   /* specify title at run time (optional) */
+13           layout overlay3d;
+14             surfaceplotparm x=_X y=_Y z=_Z /  /* specify variables at run time */
+15                name="surface"
+16                surfacetype=fill
+17                colormodel=threecolorramp      /* or =twocolorramp */
+18                colorresponse=_Z;
+19             continuouslegend "surface";
+20           endlayout;
+21         endgraph;
+22         end;
+23         run;
+NOTE: STATGRAPH 'SurfaceTmplt' has been saved to: SASUSER.TEMPLAT
+NOTE: PROCEDURE TEMPLATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+24
+25         /* DATA step to create the "hat" data */
+26         data hat;
+27          do x = -5 to 5 by .5;
+28           do y = -5 to 5 by .5;
+29            z = sin(sqrt(y*y + x*x));
+30            output;
+31           end;
+32          end;
+33         run;
+
+NOTE: The data set WORK.HAT has 441 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+34
+35         ods graphics / width=1000 height=800;
+NOTE: ODS Graphics is ON (width=1000px, height=800px, format=SVG).
+36
+37         /* And... Render the Hat! */
+38         proc sgrender data=hat template=SurfaceTmplt;
+39            dynamic _X='X' _Y='Y' _Z='Z' _Title="Howdy Pardner!";
+40         run;
+NOTE: PROCEDURE SGRENDER used (Total process time):
+      real time           0.19 seconds
+      cpu time            0.18 seconds
+      
+

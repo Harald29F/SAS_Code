@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_cowboy_hat",
+  "source_file": "Cowboy_Hat.sas",
+  "source_blob_sha": "11e14b5dd93e0dfa54aaade21897999e89c1bd59",
+  "source_commit": "ebe9cca293b704bce5c1a4848bbd2d6845fe9a08",
+  "notes": "Surface-plot template (SurfaceTmplt) plus sin(sqrt(x^2+y^2)) data step and PROC SGRENDER; script unchanged, autoexec caps obs at 100."
+}
